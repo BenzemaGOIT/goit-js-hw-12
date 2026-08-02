@@ -38,6 +38,7 @@ async function onSearch(event) {
   }
 
   currentPage = 1;
+  totalHits = 0;
 
   clearGallery();
   hideLoadMoreButton();
@@ -61,6 +62,13 @@ async function onSearch(event) {
 
     if (totalHits > PER_PAGE) {
       showLoadMoreButton();
+    } else {
+      hideLoadMoreButton();
+
+      iziToast.info({
+        message: "We're sorry, but you've reached the end of search results.",
+        position: 'topRight',
+      });
     }
   } catch (error) {
     iziToast.error({
@@ -77,6 +85,7 @@ async function onSearch(event) {
 async function onLoadMore() {
   currentPage++;
 
+  hideLoadMoreButton();
   showLoader();
 
   try {
@@ -102,6 +111,8 @@ async function onLoadMore() {
         message: "We're sorry, but you've reached the end of search results.",
         position: 'topRight',
       });
+    } else {
+      showLoadMoreButton();
     }
   } catch (error) {
     iziToast.error({
